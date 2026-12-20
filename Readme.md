@@ -82,8 +82,8 @@ UPI-Sentinel-AI/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/komallondhe2401-cmd/AI-Powered-UPI-Fraud-Detection-Investigation-System.git
-cd AI-Powered-UPI-Fraud-Detection-Investigation-System
+git clone https://github.com/komallondhe2401-cmd/UPI-Sentinel-AI.git
+cd UPI-Sentinel-AI
 ```
 
 ### 2. Create a virtual environment
