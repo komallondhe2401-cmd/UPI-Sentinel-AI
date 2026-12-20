@@ -5,11 +5,14 @@ from pathlib import Path
 
 import os
 
-API_URL = os.getenv(
-    "API_URL",
-    "http://127.0.0.1:8000"
-).rstrip("/")
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 
+try:
+    API_URL = st.secrets.get("API_URL", API_URL)
+except Exception:
+    pass
+
+API_URL = API_URL.rstrip("/")
 # Page configuration
 st.set_page_config(
     page_title="UPI Sentinel AI",
