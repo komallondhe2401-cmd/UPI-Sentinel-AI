@@ -1,0 +1,173 @@
+feature,importance
+numeric__amount_zscore,0.32151175
+numeric__amount_to_hist_avg_ratio,0.16609877
+categorical__transaction_type_Bill Payment,0.049881
+categorical__receiver_type_Person,0.046624027
+categorical__merchant_category_Education,0.037538104
+categorical__transaction_type_P2P,0.03698211
+categorical__transaction_type_Collect Request,0.034024708
+categorical__merchant_category_Rent & Housing,0.028452504
+numeric__txn_count_last_24h,0.021542607
+numeric__amount_sum_last_24h,0.020209335
+numeric__receiver_account_age_days,0.01921181
+numeric__mcc,0.017217107
+numeric__txn_count_last_1h,0.016739864
+categorical__receiver_type_Merchant,0.01658392
+numeric__amount_to_balance_ratio,0.016058082
+numeric__is_first_time_receiver,0.013645068
+categorical__initiation_mode_QR Scan,0.012691779
+numeric__amount_inr,0.012520277
+numeric__is_new_device,0.012403796
+categorical__transaction_type_P2M,0.011435681
+numeric__same_receiver_txn_count_24h,0.009199113
+numeric__mins_since_prev_txn,0.007967933
+numeric__hour_of_day,0.0057806293
+numeric__event_hour,0.004737271
+categorical__network_type_VPN/Proxy,0.004624732
+categorical__initiation_mode_Collect Request,0.0041824454
+categorical__sender_bank_PNB,0.004080749
+numeric__hist_avg_daily_txns,0.003944969
+numeric__device_age_hours,0.0032178934
+numeric__hist_avg_amount,0.0029812425
+numeric__is_unusual_hour,0.0027906254
+categorical__sender_bank_ICICI Bank,0.002053527
+categorical__sender_bank_Bank of Baroda,0.0019743235
+numeric__hist_std_amount,0.0019739484
+numeric__same_receiver_txn_count_7d,0.0019379839
+categorical__state_Tamil Nadu,0.001770075
+numeric__event_dayofweek,0.0017670541
+numeric__is_weekend,0.0017025938
+categorical__upi_app_Google Pay,0.0016748296
+categorical__day_of_week_Friday,0.001362273
+categorical__city_Hyderabad,0.0013105595
+categorical__merchant_category_Peer Transfer,0.0012190354
+categorical__day_of_week_Thursday,0.0012052946
+categorical__home_city_Bhopal,0.0011834676
+numeric__sender_account_age_days,0.0010852432
+categorical__home_city_Hyderabad,0.0010040184
+numeric__balance_before_txn,0.0009606705
+numeric__is_night_txn,0.00093784614
+numeric__day_of_month,0.0009140225
+categorical__device_type_Android,0.00089196797
+categorical__merchant_category_Wallet Top-up,0.0008591605
+numeric__longitude,0.0008308005
+numeric__receiver_unique_senders_7d,0.00078877073
+numeric__event_day,0.0006955141
+categorical__state_Madhya Pradesh,0.00067792204
+categorical__city_Bhopal,0.00067590526
+numeric__latitude,0.0006296192
+categorical__upi_app_PhonePe,0.0006023117
+categorical__home_city_Ahmedabad,0.0005838725
+categorical__merchant_category_Online Gaming,0.00058106566
+categorical__merchant_category_E-commerce,0.00047413923
+numeric__distance_from_home_km,0.0003002296
+categorical__network_type_Mobile Data,0.00027151266
+categorical__day_of_week_Saturday,0.000220479
+numeric__usual_hour_start,0.0
+numeric__usual_hour_end,0.0
+numeric__is_rooted_or_emulator,0.0
+numeric__sim_swap_last_7d,0.0
+categorical__merchant_category_Entertainment & OTT,0.0
+numeric__event_month,0.0
+numeric__km_from_prev_txn,0.0
+numeric__speed_kmph_from_prev,0.0
+categorical__merchant_category_Restaurants & Cafes,0.0
+categorical__transaction_type_Autopay Mandate,0.0
+categorical__merchant_category_Travel & Tickets,0.0
+categorical__merchant_category_Utilities & Bills,0.0
+categorical__upi_app_Paytm,0.0
+categorical__upi_app_CRED,0.0
+categorical__upi_app_Amazon Pay,0.0
+categorical__upi_app_BHIM,0.0
+categorical__initiation_mode_UPI ID,0.0
+categorical__sender_bank_HDFC Bank,0.0
+categorical__sender_bank_IndusInd,0.0
+categorical__sender_bank_Canara Bank,0.0
+categorical__sender_bank_Kotak,0.0
+categorical__sender_bank_SBI,0.0
+categorical__city_Ahmedabad,0.0
+categorical__sender_bank_Yes Bank,0.0
+categorical__city_Bengaluru,0.0
+categorical__city_Chandigarh,0.0
+categorical__city_Chennai,0.0
+categorical__sender_bank_Axis Bank,0.0
+categorical__city_Coimbatore,0.0
+categorical__city_Delhi,0.0
+categorical__city_Guwahati,0.0
+categorical__city_Indore,0.0
+categorical__city_Jaipur,0.0
+categorical__merchant_category_Healthcare & Pharmacy,0.0
+categorical__merchant_category_Insurance & Investments,0.0
+categorical__merchant_category_Mobile Recharge,0.0
+categorical__initiation_mode_Mobile Number,0.0
+categorical__initiation_mode_Intent/In-App,0.0
+categorical__initiation_mode_Autopay Mandate,0.0
+categorical__merchant_category_Transport & Cab,0.0
+categorical__merchant_category_Groceries,0.0
+categorical__merchant_category_Fashion & Apparel,0.0
+categorical__merchant_category_Fuel,0.0
+categorical__merchant_category_Food Delivery,0.0
+categorical__state_Andhra Pradesh,0.0
+categorical__city_Visakhapatnam,0.0
+categorical__city_Vadodara,0.0
+categorical__city_Surat,0.0
+categorical__city_Pune,0.0
+categorical__city_Patna,0.0
+categorical__city_Nagpur,0.0
+categorical__city_Mumbai,0.0
+categorical__city_Lucknow,0.0
+categorical__city_Kolkata,0.0
+categorical__city_Kochi,0.0
+categorical__state_Karnataka,0.0
+categorical__state_Kerala,0.0
+categorical__state_Gujarat,0.0
+categorical__state_Delhi,0.0
+categorical__state_Assam,0.0
+categorical__home_city_Bengaluru,0.0
+categorical__state_West Bengal,0.0
+categorical__home_city_Chennai,0.0
+categorical__home_city_Chandigarh,0.0
+categorical__home_city_Coimbatore,0.0
+categorical__home_city_Delhi,0.0
+categorical__home_city_Guwahati,0.0
+categorical__home_city_Indore,0.0
+categorical__home_city_Jaipur,0.0
+categorical__home_city_Kochi,0.0
+categorical__state_Rajasthan,0.0
+categorical__state_Maharashtra,0.0
+categorical__state_Telangana,0.0
+categorical__state_Uttar Pradesh,0.0
+categorical__state_Chandigarh,0.0
+categorical__state_Bihar,0.0
+categorical__home_city_Pune,0.0
+categorical__home_city_Patna,0.0
+categorical__home_city_Nagpur,0.0
+categorical__home_city_Mumbai,0.0
+categorical__home_city_Lucknow,0.0
+categorical__home_city_Kolkata,0.0
+categorical__home_city_Vadodara,0.0
+categorical__home_city_Surat,0.0
+categorical__network_type_Public WiFi,0.0
+categorical__network_type_Home/Office WiFi,0.0
+categorical__device_type_iOS,0.0
+categorical__home_city_Visakhapatnam,0.0
+categorical__day_of_week_Monday,0.0
+categorical__day_of_week_Sunday,0.0
+categorical__day_of_week_Tuesday,0.0
+categorical__day_of_week_Wednesday,0.0
+categorical__sender_income_band_High,0.0
+categorical__sender_income_band_Low,0.0
+categorical__sender_income_band_Mid,0.0
+categorical__sender_income_band_Premium,0.0
+categorical__top_spend_category_E-commerce,0.0
+categorical__top_spend_category_Entertainment & OTT,0.0
+categorical__top_spend_category_Fashion & Apparel,0.0
+categorical__top_spend_category_Food Delivery,0.0
+categorical__top_spend_category_Fuel,0.0
+categorical__top_spend_category_Groceries,0.0
+categorical__top_spend_category_Healthcare & Pharmacy,0.0
+categorical__top_spend_category_Mobile Recharge,0.0
+categorical__top_spend_category_Peer Transfer,0.0
+categorical__top_spend_category_Restaurants & Cafes,0.0
+categorical__top_spend_category_Transport & Cab,0.0
+categorical__top_spend_category_Utilities & Bills,0.0

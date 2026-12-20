@@ -1,0 +1,98 @@
+
+UPI TRANSACTION INVESTIGATION KNOWLEDGE BASE
+
+1. UPI FRAUD INVESTIGATION
+
+UPI fraud investigation involves examining transaction details,
+account behaviour, payment patterns and unusual activities.
+
+A suspicious transaction should be investigated using multiple
+indicators rather than relying on a single risk score.
+
+2. COMMON SUSPICIOUS TRANSACTION PATTERNS
+
+Unusual Transaction Amount:
+A transaction significantly different from an account's
+historical transaction amounts may require investigation.
+
+High Transaction Frequency:
+A sudden increase in transaction frequency may indicate
+unusual account behaviour.
+
+Multiple Senders to One Receiver:
+An account receiving money from many different accounts
+may require further examination.
+
+One Sender to Multiple Receivers:
+An account transferring money to many different receivers
+may represent unusual transaction activity.
+
+Repeated Transactions:
+Repeated transfers between the same accounts may deserve
+additional review depending on their context.
+
+3. GRAPH ANALYTICS
+
+In-Degree:
+Measures the number of unique incoming account connections.
+
+Out-Degree:
+Measures the number of unique outgoing account connections.
+
+PageRank:
+Estimates the relative importance of an account in a network.
+
+Betweenness Centrality:
+Measures how frequently an account appears on shortest
+paths between other accounts.
+
+Graph metrics provide relationship-level information.
+High connectivity alone does not establish fraudulent activity.
+
+4. MACHINE LEARNING IN FRAUD DETECTION
+
+Machine learning models identify patterns from historical
+transaction data and generate predictions.
+
+Precision:
+Measures how many predicted suspicious transactions are
+actually positive according to the evaluation labels.
+
+Recall:
+Measures how many positive evaluation labels are identified.
+
+F1 Score:
+Balances precision and recall.
+
+ROC-AUC:
+Measures the model's ability to distinguish between classes
+across different classification thresholds.
+
+A model prediction is an indicator for investigation,
+not proof of confirmed fraud.
+
+5. INVESTIGATION PROCESS
+
+Step 1: Identify the transaction.
+Step 2: Review transaction amount and payment details.
+Step 3: Examine the ML prediction and probability.
+Step 4: Review historical sender and receiver behaviour.
+Step 5: Examine relevant graph relationships.
+Step 6: Identify missing information and uncertainty.
+Step 7: Prepare an investigation summary.
+Step 8: Recommend appropriate manual verification.
+
+6. INVESTIGATION PRINCIPLES
+
+Never declare a person or account fraudulent based only
+on a machine learning prediction.
+
+Do not invent missing transaction information.
+
+Clearly distinguish observed facts, model predictions
+and investigation hypotheses.
+
+Protect account identifiers and confidential information.
+
+Human review is required before making consequential
+fraud determinations or taking action.

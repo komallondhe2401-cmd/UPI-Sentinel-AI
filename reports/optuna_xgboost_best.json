@@ -1,0 +1,19 @@
+{
+  "model": "XGBoost with Optuna",
+  "optimization_trials": 30,
+  "optimization_metric": "Average Precision",
+  "best_validation_average_precision": 0.9920966540412515,
+  "best_parameters": {
+    "n_estimators": 349,
+    "max_depth": 3,
+    "learning_rate": 0.0648709439781382,
+    "subsample": 0.9930115118381644,
+    "colsample_bytree": 0.649372971791457,
+    "min_child_weight": 3,
+    "gamma": 0.9907049079942507,
+    "reg_alpha": 1.3493821127146428,
+    "reg_lambda": 0.14683176626722466
+  },
+  "test_set_used_for_tuning": false,
+  "target_warning": "Synthetic suspicious indicator, not independently verified fraud labels."
+}

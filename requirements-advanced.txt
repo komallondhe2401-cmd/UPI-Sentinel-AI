@@ -1,0 +1,6 @@
+# Phase 1 advanced ML additions. Install inside your existing virtual environment:
+xgboost
+lightgbm
+shap
+optuna
+mlflow

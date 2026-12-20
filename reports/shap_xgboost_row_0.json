@@ -1,0 +1,49 @@
+{
+  "model": "xgboost",
+  "test_row_index": 0,
+  "synthetic_suspicious_label": 0,
+  "predicted_suspicious_probability": 3.867393752443604e-05,
+  "top_features": [
+    {
+      "feature": "numeric__amount_to_hist_avg_ratio",
+      "shap_value": -1.5847184658050537
+    },
+    {
+      "feature": "numeric__amount_zscore",
+      "shap_value": -1.2117375135421753
+    },
+    {
+      "feature": "numeric__is_first_time_receiver",
+      "shap_value": -1.0063416957855225
+    },
+    {
+      "feature": "numeric__receiver_account_age_days",
+      "shap_value": -0.8988487720489502
+    },
+    {
+      "feature": "numeric__amount_sum_last_24h",
+      "shap_value": -0.599952757358551
+    },
+    {
+      "feature": "categorical__transaction_type_Bill Payment",
+      "shap_value": -0.5499463677406311
+    },
+    {
+      "feature": "categorical__transaction_type_P2M",
+      "shap_value": -0.5429304838180542
+    },
+    {
+      "feature": "numeric__mcc",
+      "shap_value": -0.4827304184436798
+    },
+    {
+      "feature": "numeric__hour_of_day",
+      "shap_value": -0.4298728108406067
+    },
+    {
+      "feature": "numeric__is_new_device",
+      "shap_value": -0.3522457778453827
+    }
+  ],
+  "warning": "SHAP explains this model's prediction of a synthetic suspicious indicator; it does not establish confirmed fraud."
+}

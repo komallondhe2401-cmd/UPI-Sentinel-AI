@@ -1,0 +1,24 @@
+{
+  "file": "Dataset\\upi_transaction.csv",
+  "rows": 10000,
+  "columns": 63,
+  "duplicate_rows": 0,
+  "duplicate_transaction_ids": 0,
+  "missing_values": {
+    "failure_reason": 9642
+  },
+  "target": {
+    "column": "is_suspicious",
+    "counts": {
+      "0": 9500,
+      "1": 500
+    },
+    "positive_rate": 0.05,
+    "interpretation": "Synthetic suspicious indicator; not independently verified ground-truth fraud labels."
+  },
+  "timestamp_range": {
+    "valid_rows": 10000,
+    "min": "2026-06-22 01:42:00",
+    "max": "2026-09-19 22:38:00"
+  }
+}

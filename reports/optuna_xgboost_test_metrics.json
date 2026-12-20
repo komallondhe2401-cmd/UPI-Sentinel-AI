@@ -1,0 +1,47 @@
+{
+  "model": "Optuna-tuned XGBoost",
+  "test_set": "Chronological final 20%",
+  "target_warning": "Synthetic suspicious indicator, not independently verified fraud labels.",
+  "metrics": {
+    "model": "xgboost_optuna_tuned",
+    "threshold": 0.5,
+    "precision": 0.9494949494949495,
+    "recall": 0.9690721649484536,
+    "f1": 0.9591836734693877,
+    "roc_auc": 0.9996912092138837,
+    "pr_auc_average_precision": 0.9944675008435517,
+    "confusion_matrix_tn_fp_fn_tp": [
+      1898,
+      5,
+      3,
+      94
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9984218832193582,
+        "recall": 0.9973725696269049,
+        "f1-score": 0.9978969505783386,
+        "support": 1903.0
+      },
+      "1": {
+        "precision": 0.9494949494949495,
+        "recall": 0.9690721649484536,
+        "f1-score": 0.9591836734693877,
+        "support": 97.0
+      },
+      "accuracy": 0.996,
+      "macro avg": {
+        "precision": 0.9739584163571539,
+        "recall": 0.9832223672876792,
+        "f1-score": 0.9785403120238632,
+        "support": 2000.0
+      },
+      "weighted avg": {
+        "precision": 0.9960489269337244,
+        "recall": 0.996,
+        "f1-score": 0.9960193566385545,
+        "support": 2000.0
+      }
+    }
+  }
+}
