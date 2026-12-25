@@ -8,6 +8,8 @@ from langchain_huggingface import HuggingFaceEmbeddings
 
 from src.genai.llm import generate_response
 
+from functools import lru_cache
+
 ROOT = Path(__file__).resolve().parents[2]
 
 KNOWLEDGE_DIR = ROOT / "knowledge_base"
@@ -15,10 +17,14 @@ VECTOR_DB_DIR = ROOT / "Model" / "faiss_knowledge_index"
 DOCUMENT_PATH = KNOWLEDGE_DIR / "upi_investigation_guide.txt"
 
 
+
+@lru_cache(maxsize=1)
 def get_embeddings():
     return HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2"
+        model_name="sentence-transformers/all-MiniLM-L6-v2",
+        model_kwargs={"device": "cpu"}
     )
+    
 
 
 def build_vector_database():
@@ -50,6 +56,7 @@ def build_vector_database():
     print(f"Chunks: {len(chunks)}")
 
 
+@lru_cache(maxsize=1)
 def load_vector_database():
     if not VECTOR_DB_DIR.exists():
         raise FileNotFoundError("FAISS index not found. Build it first.")
