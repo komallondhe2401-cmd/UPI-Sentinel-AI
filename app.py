@@ -98,6 +98,50 @@ st.markdown(
         min-height: 46px;
     }
 
+    /* Make the transaction ID placeholder clearly visible */
+    .stTextInput input::placeholder {
+        color: #9ca3af !important;
+        opacity: 1 !important;
+    }
+
+    /* Black text on a light surface keeps status messages readable */
+    .black-status-message,
+    .black-status-message p {
+        color: #000000 !important;
+        background: #f3f4f6 !important;
+        font-weight: 650;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 8px 0;
+    }
+
+    .network-zoom-controls {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 99999;
+        display: flex;
+        gap: 8px;
+        font-family: Arial, sans-serif;
+    }
+
+    .network-zoom-controls button {
+        width: 42px;
+        height: 42px;
+        border: 1px solid #64748b;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #111827;
+        font-size: 24px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+
+    .network-zoom-controls button:hover {
+        background: #e5e7eb;
+    }
+
     .stTextInput input:focus {
         border-color: #38bdf8 !important;
         box-shadow: 0 0 0 1px #38bdf8 !important;
@@ -502,7 +546,12 @@ if analyze_button:
                         "point changes."
                     )
                 else:
-                    st.info("SHAP explanation is not available for this transaction.")
+                    st.markdown(
+                        '<div class="black-status-message">'
+                        'SHAP explanation is not available for this transaction.'
+                        '</div>',
+                        unsafe_allow_html=True,
+                    )
 
             with network_tab:
                 st.markdown("#### Connected account activity")
@@ -514,6 +563,62 @@ if analyze_button:
 
                     with open(graph_path, "r", encoding="utf-8") as graph_file:
                         graph_html = graph_file.read()
+
+                    # Add visible zoom controls inside the graph iframe.
+                    zoom_controls = '''
+                    <style>
+                      .network-zoom-controls {
+                        position: fixed; top: 14px; right: 14px; z-index: 999999;
+                        display: flex; gap: 8px; font-family: Arial, sans-serif;
+                      }
+                      .network-zoom-controls button {
+                        width: 42px; height: 42px; border: 1px solid #64748b;
+                        border-radius: 9px; background: #ffffff; color: #111827;
+                        font-size: 24px; font-weight: 700; cursor: pointer;
+                        box-shadow: 0 2px 8px rgba(0,0,0,.25);
+                      }
+                      .network-zoom-controls button:hover { background: #e5e7eb; }
+                    </style>
+                    <div class="network-zoom-controls">
+                      <button id="graph-zoom-in" type="button" title="Zoom in">+</button>
+                      <button id="graph-zoom-out" type="button" title="Zoom out">−</button>
+                      <button id="graph-zoom-reset" type="button" title="Reset zoom">⟲</button>
+                    </div>
+                    <script>
+                      (function () {
+                        function getGraphNetwork() {
+                          return window.network || (typeof network !== "undefined" ? network : null);
+                        }
+                        function changeZoom(factor) {
+                          var graph = getGraphNetwork();
+                          if (!graph || typeof graph.getScale !== "function") return;
+                          var scale = graph.getScale();
+                          graph.moveTo({
+                            scale: Math.max(0.1, Math.min(4, scale * factor)),
+                            animation: { duration: 200, easingFunction: "easeInOutQuad" }
+                          });
+                        }
+                        function resetZoom() {
+                          var graph = getGraphNetwork();
+                          if (graph && typeof graph.fit === "function") {
+                            graph.fit({ animation: { duration: 250, easingFunction: "easeInOutQuad" } });
+                          }
+                        }
+                        document.getElementById("graph-zoom-in").addEventListener("click", function () {
+                          changeZoom(1.25);
+                        });
+                        document.getElementById("graph-zoom-out").addEventListener("click", function () {
+                          changeZoom(0.8);
+                        });
+                        document.getElementById("graph-zoom-reset").addEventListener("click", resetZoom);
+                      })();
+                    </script>
+                    '''
+                    if "</body>" in graph_html.lower():
+                        body_end = graph_html.lower().rfind("</body>")
+                        graph_html = graph_html[:body_end] + zoom_controls + graph_html[body_end:]
+                    else:
+                        graph_html += zoom_controls
 
                     components.html(
                         graph_html,
@@ -559,7 +664,12 @@ if analyze_button:
                 else:
                     st.info("The investigation report is not available.")
 
-            st.success("Transaction analysis completed.")
+            st.markdown(
+                '<div class="black-status-message">'
+                'Transaction analysis completed.'
+                '</div>',
+                unsafe_allow_html=True,
+            )
 
         except requests.exceptions.HTTPError as error:
             response = getattr(error, "response", None)
