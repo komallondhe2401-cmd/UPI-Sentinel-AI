@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#f59e0b", "font": {"color": "#222222"}, "id": "U0250", "label": "U0250", "shape": "dot", "title": "Sender account: U0250"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00026", "label": "M00026", "shape": "dot", "title": "Receiver account: M00026"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00591", "label": "M00591", "shape": "dot", "title": "Receiver account: M00591"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "P00458", "label": "P00458", "shape": "dot", "title": "Receiver account: P00458"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0163", "label": "U0163", "shape": "dot", "title": "Sender account: U0163"}, {"color": "#f59e0b", "font": {"color": "#222222"}, "id": "M00045", "label": "M00045", "shape": "dot", "title": "Receiver account: M00045"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00115", "label": "M00115", "shape": "dot", "title": "Receiver account: M00115"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0045", "label": "U0045", "shape": "dot", "title": "Sender account: U0045"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00088", "label": "M00088", "shape": "dot", "title": "Receiver account: M00088"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0018", "label": "U0018", "shape": "dot", "title": "Sender account: U0018"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00183", "label": "M00183", "shape": "dot", "title": "Receiver account: M00183"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00543", "label": "M00543", "shape": "dot", "title": "Receiver account: M00543"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00674", "label": "M00674", "shape": "dot", "title": "Receiver account: M00674"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0182", "label": "U0182", "shape": "dot", "title": "Sender account: U0182"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0207", "label": "U0207", "shape": "dot", "title": "Sender account: U0207"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00051", "label": "M00051", "shape": "dot", "title": "Receiver account: M00051"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "P00226", "label": "P00226", "shape": "dot", "title": "Receiver account: P00226"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "U0100", "label": "U0100", "shape": "dot", "title": "Receiver account: U0100"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00191", "label": "M00191", "shape": "dot", "title": "Receiver account: M00191"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00315", "label": "M00315", "shape": "dot", "title": "Receiver account: M00315"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00349", "label": "M00349", "shape": "dot", "title": "Receiver account: M00349"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00004", "label": "M00004", "shape": "dot", "title": "Receiver account: M00004"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0142", "label": "U0142", "shape": "dot", "title": "Sender account: U0142"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0184", "label": "U0184", "shape": "dot", "title": "Sender account: U0184"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00071", "label": "M00071", "shape": "dot", "title": "Receiver account: M00071"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00367", "label": "M00367", "shape": "dot", "title": "Receiver account: M00367"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0098", "label": "U0098", "shape": "dot", "title": "Sender account: U0098"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0212", "label": "U0212", "shape": "dot", "title": "Sender account: U0212"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00029", "label": "M00029", "shape": "dot", "title": "Receiver account: M00029"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0133", "label": "U0133", "shape": "dot", "title": "Sender account: U0133"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0241", "label": "U0241", "shape": "dot", "title": "Sender account: U0241"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00104", "label": "M00104", "shape": "dot", "title": "Receiver account: M00104"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00478", "label": "M00478", "shape": "dot", "title": "Receiver account: M00478"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00027", "label": "M00027", "shape": "dot", "title": "Receiver account: M00027"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00162", "label": "M00162", "shape": "dot", "title": "Receiver account: M00162"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00024", "label": "M00024", "shape": "dot", "title": "Receiver account: M00024"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00034", "label": "M00034", "shape": "dot", "title": "Receiver account: M00034"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00049", "label": "M00049", "shape": "dot", "title": "Receiver account: M00049"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00580", "label": "M00580", "shape": "dot", "title": "Receiver account: M00580"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0054", "label": "U0054", "shape": "dot", "title": "Sender account: U0054"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00069", "label": "M00069", "shape": "dot", "title": "Receiver account: M00069"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0113", "label": "U0113", "shape": "dot", "title": "Sender account: U0113"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00159", "label": "M00159", "shape": "dot", "title": "Receiver account: M00159"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00062", "label": "M00062", "shape": "dot", "title": "Receiver account: M00062"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0071", "label": "U0071", "shape": "dot", "title": "Sender account: U0071"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00323", "label": "M00323", "shape": "dot", "title": "Receiver account: M00323"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00050", "label": "M00050", "shape": "dot", "title": "Receiver account: M00050"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0231", "label": "U0231", "shape": "dot", "title": "Sender account: U0231"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0078", "label": "U0078", "shape": "dot", "title": "Sender account: U0078"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00160", "label": "M00160", "shape": "dot", "title": "Receiver account: M00160"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "P00460", "label": "P00460", "shape": "dot", "title": "Receiver account: P00460"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0025", "label": "U0025", "shape": "dot", "title": "Sender account: U0025"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00102", "label": "M00102", "shape": "dot", "title": "Receiver account: M00102"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00326", "label": "M00326", "shape": "dot", "title": "Receiver account: M00326"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0111", "label": "U0111", "shape": "dot", "title": "Sender account: U0111"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "P00032", "label": "P00032", "shape": "dot", "title": "Receiver account: P00032"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00370", "label": "M00370", "shape": "dot", "title": "Receiver account: M00370"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00573", "label": "M00573", "shape": "dot", "title": "Receiver account: M00573"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00014", "label": "M00014", "shape": "dot", "title": "Receiver account: M00014"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00187", "label": "M00187", "shape": "dot", "title": "Receiver account: M00187"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00277", "label": "M00277", "shape": "dot", "title": "Receiver account: M00277"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0060", "label": "U0060", "shape": "dot", "title": "Sender account: U0060"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0141", "label": "U0141", "shape": "dot", "title": "Sender account: U0141"}, {"color": "#2563eb", "font": {"color": "#222222"}, "id": "U0143", "label": "U0143", "shape": "dot", "title": "Sender account: U0143"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00150", "label": "M00150", "shape": "dot", "title": "Receiver account: M00150"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "U0126", "label": "U0126", "shape": "dot", "title": "Receiver account: U0126"}, {"color": "#16a34a", "font": {"color": "#222222"}, "id": "M00038", "label": "M00038", "shape": "dot", "title": "Receiver account: M00038"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9224", "to": "M00026", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9386", "to": "M00591", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9310", "to": "P00458", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0163", "label": "\u20b9109", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b978", "to": "M00115", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0045", "label": "\u20b9276", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9355", "to": "M00088", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0018", "label": "\u20b9769", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0045", "label": "\u20b9277", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,573", "to": "M00183", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9875", "to": "M00543", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,069", "to": "M00674", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9625", "to": "M00183", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0182", "label": "\u20b9396", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0207", "label": "\u20b9178", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9332", "to": "M00051", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9850", "to": "P00226", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9600", "to": "U0100", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,951", "to": "M00191", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9202", "to": "M00315", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9580", "to": "U0100", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9229", "to": "M00349", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9140", "to": "M00004", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9223", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0184", "label": "\u20b9370", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9339", "to": "M00071", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b942", "to": "M00367", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0098", "label": "\u20b9538", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0212", "label": "\u20b982", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,453", "to": "M00029", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9167", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0045", "label": "\u20b9249", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0133", "label": "\u20b9340", "to": "U0250", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0241", "label": "\u20b9459", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9500", "to": "M00104", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b963", "to": "M00478", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,000", "to": "P00458", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9437", "to": "M00027", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9402", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,071", "to": "M00162", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9151", "to": "M00071", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9233", "to": "M00024", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9225", "to": "M00034", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9195", "to": "M00315", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9243", "to": "M00049", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0207", "label": "\u20b9427", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,933", "to": "M00580", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9241", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0054", "label": "\u20b9617", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9299", "to": "M00069", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0113", "label": "\u20b9649", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,250", "to": "U0100", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,050", "to": "P00458", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9693", "to": "M00104", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9246", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9336", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,424", "to": "M00159", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9453", "to": "M00062", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,077", "to": "M00183", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9305", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0071", "label": "\u20b9879", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9616", "to": "M00323", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0207", "label": "\u20b91,357", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9522", "to": "M00050", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9295", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0231", "label": "\u20b9532", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0078", "label": "\u20b9658", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0133", "label": "\u20b93,500", "to": "U0250", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0071", "label": "\u20b9180", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0078", "label": "\u20b91,823", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,634", "to": "M00160", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,470", "to": "P00460", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0025", "label": "\u20b91,706", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9208", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9109", "to": "M00102", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9866", "to": "M00102", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0078", "label": "\u20b9303", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9151", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b93,080", "to": "M00160", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9112", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0133", "label": "\u20b91,160", "to": "U0250", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b994", "to": "M00326", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,256", "to": "M00159", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0078", "label": "\u20b9781", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0111", "label": "\u20b9427", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,650", "to": "P00032", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b92,343", "to": "M00370", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b96,810", "to": "M00573", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9845", "to": "M00014", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,241", "to": "M00187", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9821", "to": "M00277", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0060", "label": "\u20b9212", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0142", "label": "\u20b9265", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0141", "label": "\u20b9880", "to": "U0250", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0143", "label": "\u20b9366", "to": "M00045", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9884", "to": "M00150", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9110", "to": "U0100", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,079", "to": "M00580", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b91,230", "to": "U0126", "width": 1}, {"arrows": "to", "color": "#94a3b8", "from": "U0250", "label": "\u20b9408", "to": "M00038", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": true, "barnesHut": {"gravitationalConstant": -3000, "springLength": 150}}, "edges": {"arrows": {"to": {"enabled": true}}, "smooth": true}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
