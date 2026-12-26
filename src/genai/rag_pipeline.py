@@ -1,14 +1,14 @@
 
 from pathlib import Path
+from functools import lru_cache
 
+from google.genai import types
+from langchain_core.embeddings import Embeddings
 from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain_huggingface import HuggingFaceEmbeddings
 
-from src.genai.llm import generate_response
-
-from functools import lru_cache
+from src.genai.llm import client, generate_response
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -16,15 +16,37 @@ KNOWLEDGE_DIR = ROOT / "knowledge_base"
 VECTOR_DB_DIR = ROOT / "Model" / "faiss_knowledge_index"
 DOCUMENT_PATH = KNOWLEDGE_DIR / "upi_investigation_guide.txt"
 
+EMBEDDING_MODEL = "gemini-embedding-001"
+
+
+class GeminiEmbeddings(Embeddings):
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        response = client.models.embed_content(
+            model=EMBEDDING_MODEL,
+            contents=texts,
+            config=types.EmbedContentConfig(
+                task_type="RETRIEVAL_DOCUMENT"
+            )
+        )
+
+        return [embedding.values for embedding in response.embeddings]
+
+    def embed_query(self, text: str) -> list[float]:
+        response = client.models.embed_content(
+            model=EMBEDDING_MODEL,
+            contents=text,
+            config=types.EmbedContentConfig(
+                task_type="RETRIEVAL_QUERY"
+            )
+        )
+
+        return response.embeddings[0].values
 
 
 @lru_cache(maxsize=1)
 def get_embeddings():
-    return HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2",
-        model_kwargs={"device": "cpu"}
-    )
-    
+    return GeminiEmbeddings()
 
 
 def build_vector_database():
@@ -51,7 +73,7 @@ def build_vector_database():
     VECTOR_DB_DIR.parent.mkdir(parents=True, exist_ok=True)
     vector_db.save_local(str(VECTOR_DB_DIR))
 
-    print("FAISS DATABASE CREATED SUCCESSFULLY")
+    print("GEMINI FAISS DATABASE CREATED SUCCESSFULLY")
     print(f"Documents: {len(documents)}")
     print(f"Chunks: {len(chunks)}")
 
