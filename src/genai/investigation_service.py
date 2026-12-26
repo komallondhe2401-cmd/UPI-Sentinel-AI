@@ -79,8 +79,15 @@ def investigate_by_transaction_id(transaction_id: str) -> dict:
         investigation=investigation
     )
 
-    # 8. Return structured result
+
+    # 8. Read report content
+    from pathlib import Path
+
+    report_content = Path(report_path).read_text(encoding="utf-8")
+
+    # 9. Return structured result
     return {
         "investigation": investigation,
-        "report_path": report_path
+        "report_path": report_path,
+        "report_content": report_content
     }

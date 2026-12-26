@@ -56,7 +56,6 @@ def predict_api(transaction_id: str):
             detail=str(error)
         )
 
-
 @app.get("/transactions/{transaction_id}/investigate")
 def investigate_api(transaction_id: str):
     try:
@@ -66,7 +65,7 @@ def investigate_api(transaction_id: str):
             "status": "success",
             "transaction_id": transaction_id,
             "investigation": result["investigation"],
-            "report_path": result["report_path"]
+            "report_content": result["report_content"]
         }
 
     except ValueError as error:
@@ -74,7 +73,6 @@ def investigate_api(transaction_id: str):
 
     except Exception as error:
         raise HTTPException(status_code=500, detail=str(error))
-
 
 @app.get("/transactions/{transaction_id}/details")
 def transaction_details_api(transaction_id: str):

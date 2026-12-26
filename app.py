@@ -145,28 +145,15 @@ if st.button("Analyze Transaction", type="primary"):
             st.markdown(investigation_text)
 
             # 4. Download investigation report
-            report_path = investigation_data["report_path"]
+            report_content = investigation_data["report_content"]
 
-            report_file = Path(report_path)
-
-            if report_file.exists():
-
-                report_content = report_file.read_text(
-                    encoding="utf-8"
-                )
-
-                st.download_button(
-                    label="📥 Download Investigation Report",
-                    data=report_content,
-                    file_name=f"investigation_{transaction_id}.md",
-                    mime="text/markdown",
-                    key=f"download_{transaction_id}"
-                )
-
-            else:
-                st.warning(
-                    f"Investigation report file not found: {report_path}"
-                )
+            st.download_button(
+                label="📥 Download Investigation Report",
+                data=report_content,
+                file_name=f"investigation_{transaction_id}.md",
+                mime="text/markdown",
+                key=f"download_{transaction_id}"
+            )
 
             st.success(
                 "Investigation completed successfully!"
